@@ -80,7 +80,9 @@ impl Plugin for TransformGizmoPlugin {
 
         app.add_systems(PostStartup, build_gizmo);
 
-        app.add_systems(Update, debug_print_settings);
+        // app.add_systems(Update, debug_print_settings);
+        // app.add_systems(Update, debug_gimzo_visibility);
+        // app.add_systems(Update, debug_gimzo_part_visibility);
 
         app.add_systems(Update, (
             update_gizmo_position,
@@ -90,32 +92,54 @@ impl Plugin for TransformGizmoPlugin {
     }
 }
 
-fn debug_print_settings(
-    gizmo_settings: Res<TransformGizmoSettings>,
-) {
-    if gizmo_settings.is_active() {
-        log::warn!("Active Entity: {:?}", gizmo_settings.active_entity);
-        log::info!("Is Dragging: {}", gizmo_settings.is_dragging);
-        if let Some(origin) = &gizmo_settings.origin {
-            log::info!("Origin: {:?}", origin.translation());
-        } else {
-            log::info!("No Origin Set");
-        }
-        println!();
-    } else {
-        log::info!("Gizmo is not active.");
-    }
-}
+// fn debug_print_settings(
+//     gizmo_settings: Res<TransformGizmoSettings>,
+// ) {
+//     if gizmo_settings.is_active() {
+//         log::warn!("Active Entity: {:?}", gizmo_settings.active_entity);
+//         log::info!("Is Dragging: {}", gizmo_settings.is_dragging);
+//         if let Some(origin) = &gizmo_settings.origin {
+//             log::info!("Origin: {:?}", origin.translation());
+//         } else {
+//             log::info!("No Origin Set");
+//         }
+//         println!();
+//     } else {
+//         log::info!("Gizmo is not active.");
+//     }
+// }
+
+
+// fn debug_gimzo_visibility(
+//     gizmo_settings: Res<TransformGizmoSettings>,
+//     gizmo_query: Query<&Visibility, With<TransformGizmo>>,
+// ) {
+//     if let Ok(visibility) = gizmo_query.single() {
+//         log::info!("Gizmo visibility: {:?}", visibility);
+//     } else {
+//         log::warn!("Gizmo visibility query failed.");
+//     }
+// }
+
+// fn debug_gimzo_part_visibility(
+//     gizmo_settings: Res<TransformGizmoSettings>,
+//     gizmo_part_query: Query<&Visibility, With<TransformGizmoPart>>,
+// ) {
+//     for visibility in gizmo_part_query.iter() {
+//         log::info!("Gizmo part visibility: {:?}", visibility);
+//     }
+// }
 
 
 fn update_gizmo_visibility(
     gizmo_settings: Res<TransformGizmoSettings>,
     mut gizmo_query: Query<&mut Visibility, With<TransformGizmo>>,
+    // mut gizmo_part_query: Query<&mut Visibility, (With<TransformGizmoPart>, Without<GizmoPickSource>)>,
 ) {
     match gizmo_query.single_mut() {
         Ok(mut visibility) => {
             *visibility = if gizmo_settings.is_active() {
-                log::info!("Gizmo is active and should be visible.");
+                // log::info!("Gizmo is active and should be visible.");
                 Visibility::Visible
             } else {
                 Visibility::Hidden
@@ -125,6 +149,14 @@ fn update_gizmo_visibility(
             log::error!("Failed to update transform gizmo visibility: {err}");
         }
     }
+    // for mut visibility in gizmo_part_query.iter_mut() {
+    //     *visibility = if gizmo_settings.is_active() {
+    //         log::info!("Gizmo part is active and should be visible.");
+    //         Visibility::Visible
+    //     } else {
+    //         Visibility::Hidden
+    //     };
+    // }
 }
 
 /// Deactivates the gizmo if the active entity does not exist in the world.

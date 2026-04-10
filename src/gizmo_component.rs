@@ -1,5 +1,6 @@
 use bevy::{
     pbr::NotShadowCaster,
+    picking::mesh_picking::ray_cast::RayCastBackfaces,
     prelude::*,
 };
 
@@ -52,7 +53,8 @@ pub fn build_gizmo(
     // Build the gizmo using the variables above.
     let parent = commands.spawn((
         Transform::from_xyz(0.0, 0.0, 0.0),
-        Visibility::Hidden,
+        // Visibility::Hidden,
+        Visibility::Visible,
         TransformGizmo,
         )).id();
     commands.entity(parent).observe(transform_drag_end);
@@ -120,6 +122,7 @@ pub fn build_gizmo(
             Vec3::new(0., plane_offset, plane_offset),
         )),
         NotShadowCaster,
+        RayCastBackfaces,
         TransformGizmoPart,
     )).id();
     commands.entity(parent).add_children(&[translation_x_plane]);
@@ -146,6 +149,7 @@ pub fn build_gizmo(
             plane_offset,
         )),
         NotShadowCaster,
+        RayCastBackfaces,
         TransformGizmoPart,
     )).id();
     commands.entity(parent).add_children(&[translation_y_plane]);
@@ -172,6 +176,7 @@ pub fn build_gizmo(
             Vec3::new(plane_offset, plane_offset, 0.0),
         )),
         NotShadowCaster,
+        RayCastBackfaces,
         TransformGizmoPart,
     )).id();
     commands.entity(parent).add_children(&[translation_z_plane]);

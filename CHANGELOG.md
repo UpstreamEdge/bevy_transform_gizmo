@@ -1,6 +1,9 @@
 
 # Changelog
 
+## Version 1.1.2 (April 9, 2026)
+* Fix translation plane handles unhittable from back side
+
 ## Version 1.1.1 (July 11, 2025)
 * Fix Clippy lints
 
