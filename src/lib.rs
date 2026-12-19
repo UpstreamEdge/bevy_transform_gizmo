@@ -184,7 +184,11 @@ fn update_gizmo_position(
     if let Some(active_entity) = gizmo_settings.active_entity {
         if let Ok(active_transform) = q_transform.get(active_entity) {
             if let Ok(mut gizmo_transform) = q_gizmo.single_mut() {
-                *gizmo_transform = Transform::from_translation(active_transform.translation());
+                // Preserve the active entity's scale so consumers can shrink/grow
+                // the visible gizmo by setting their marker entity's transform.scale.
+                let active_scale = active_transform.compute_transform().scale;
+                *gizmo_transform = Transform::from_translation(active_transform.translation())
+                    .with_scale(active_scale);
             }
         }
     }
